@@ -358,8 +358,7 @@
   flex-direction: column;
   justify-content: center;
   padding: 42px 4vw 22px;
-  transform: scale(var(--fit-scale, 1));
-  transform-origin: top center;
+  zoom: var(--fit-scale, 1);
 }
 
 .kicker {
