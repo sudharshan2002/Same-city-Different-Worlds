@@ -1,5 +1,6 @@
 {
-  "description": "Explore a sleek, interactive presentation on pre-production with researched insights and visual references to help creative teams plan projects.",
+  "title": "Same City",
+  "description": "An interactive pre-production deck for Same City, Different Worlds.",
   "robots": {
     "index": false
   },
