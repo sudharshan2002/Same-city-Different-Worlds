@@ -890,6 +890,36 @@ export default function App() {
   };
 
   useEffect(() => {
+    const fitSlides = () => {
+      document.querySelectorAll<HTMLElement>('.slide').forEach((slide) => {
+        const main = slide.querySelector<HTMLElement>('.slide-main');
+        if (!main) return;
+
+        main.style.setProperty('--fit-scale', '1');
+        const slideStyle = window.getComputedStyle(slide);
+        const availableHeight = slide.clientHeight
+          - parseFloat(slideStyle.paddingTop)
+          - parseFloat(slideStyle.paddingBottom);
+        const availableWidth = slide.clientWidth
+          - parseFloat(slideStyle.paddingLeft)
+          - parseFloat(slideStyle.paddingRight);
+        const scale = Math.min(
+          1,
+          availableHeight / Math.max(main.scrollHeight, 1),
+          availableWidth / Math.max(main.scrollWidth, 1),
+        );
+
+        main.style.setProperty('--fit-scale', String(scale));
+      });
+    };
+
+    fitSlides();
+    window.addEventListener('resize', fitSlides);
+    void document.fonts.ready.then(fitSlides);
+    return () => window.removeEventListener('resize', fitSlides);
+  }, []);
+
+  useEffect(() => {
     const nodes = Array.from(document.querySelectorAll<HTMLElement>('.slide'));
     const observer = new IntersectionObserver(
       (entries) => {
